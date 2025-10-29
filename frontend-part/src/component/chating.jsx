@@ -26,7 +26,7 @@ let Chating = () => {
   }, []);
   let timer = useRef();
   useEffect(() => {
-    socket.current = io("http://localhost:4000");
+    socket.current = io("https://group-chat-backend-g8h8.onrender.com");
     socket.current.emit("send-user", ussername ? ussername : "");
     socket.current.on("connect-ussername", (username) => {
       setuser(username + " join this group");
